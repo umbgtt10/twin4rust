@@ -63,6 +63,8 @@ here. It runs eight gates, in this order:
 |---|---|
 | Technology-free core | does `core` still touch no technology |
 | `cargo stern4rust` | do the house coding rules hold |
+| `cargo grout4rust` | do the house design rules hold |
+| `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -128,7 +130,8 @@ crap4rust, the self-analysis and iceberg4rust measure the two published crates,
 `twin4rust-core` and `cargo-twin4rust`: their bill is the tool's, not the
 xtask's, which is held to the house rules alone.
 
-All thirty-nine of stern4rust's rules (cargo-stern4rust 0.24.0) are enforced,
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+cargo-shuck4rust 0.2.0's -- are enforced,
 with nothing skipped, nothing unconfigured and no baseline: `stern4rust.toml`
 carries no `skip` and no `rules` selection. That includes `returned-mutations`, which is the "no `&mut` input
 parameters" standard below made mechanical. `docs/header.txt` holds the
@@ -159,6 +162,8 @@ streamed output says which.
 `cargo install just`
 `cargo install cargo-llvm-cov`
 `cargo install cargo-stern4rust`
+`cargo install cargo-grout4rust`
+`cargo install cargo-shuck4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-iceberg4rust`
