@@ -4,7 +4,7 @@
 
 use alloc::string::String;
 
-use crate::analysis_report::AnalysisReport;
+use crate::report::analysis_report::AnalysisReport;
 
 pub trait ReportRenderer: Sync {
     fn render(&self, reports: &[AnalysisReport]) -> String;

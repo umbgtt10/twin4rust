@@ -104,10 +104,10 @@ in fact deliberate.
 
 ## `analysis_report_tests.rs` is narrower than its contents
 
-The file mirrors `src/analysis_report.rs`, which is what the gate requires, but
-it also exercises `PackageContext`. That is a definition-only type, so the gate
-demands no mirror for it and its coverage has nowhere else it is obliged to
-live. `Config` and `MissingTestGap` are records: their checks live in the tests
+The file mirrors `src/report/analysis_report.rs`, which is what the gate
+requires, but it also exercises `PackageContext`. That is a definition-only
+type, so the gate demands no mirror for it and its coverage has nowhere else it
+is obliged to live. `Config` and `MissingTestGap` are records: their checks live in the tests
 of the behaviour that uses them, not in tests of their own.
 
 The name is therefore accurate about its obligation and misleading about its

@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use twin4rust::analysis_report::AnalysisReport;
+use twin4rust::report::analysis_report::AnalysisReport;
 use twin4rust::traits::report_renderer::ReportRenderer;
 
 // A renderer that writes nothing a reader would want: one `<package>=<gaps>`

@@ -57,6 +57,8 @@ self-analysis, which runs, in order:
 the technology-free core gate (core's manifest, crate-root attributes and the
 std it may not reach), `cargo stern4rust` (house coding rules, all thirty-nine,
 nothing skipped), `cargo shear` (every declared dependency used),
+`cargo mudball4rust` (every dependency following the folder tree as one DAG,
+no figure beyond `mudball4rust-baseline.json`),
 `cargo dry4rust` (no duplication in `core/src` and `cli/src` beyond
 `dry4rust-baseline.json`),
 `cargo crap4rust` (complexity against coverage), **twin4rust self-analysis**,
@@ -88,6 +90,7 @@ Everything the two stages need, none of which ships with cargo:
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` | stage 2 |
 | `cargo-grout4rust` | `cargo install cargo-grout4rust` | stage 2 |
 | `cargo-shuck4rust` | `cargo install cargo-shuck4rust` | stage 2 |
+| `cargo-mudball4rust` | `cargo install cargo-mudball4rust` | stage 2 |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` | stage 2 |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` | stage 2 |
 | `cargo-iceberg4rust` | `cargo install cargo-iceberg4rust` | stage 2 |

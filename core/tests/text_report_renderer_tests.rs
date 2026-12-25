@@ -2,11 +2,11 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use twin4rust::analysis_report::AnalysisReport;
-use twin4rust::missing_test_gap::MissingTestGap;
+use twin4rust::report::analysis_report::AnalysisReport;
+use twin4rust::report::missing_test_gap::MissingTestGap;
+use twin4rust::report::unearned_mirror::UnearnedMirror;
 use twin4rust::text_report_renderer::TextReportRenderer;
 use twin4rust::traits::report_renderer::ReportRenderer;
-use twin4rust::unearned_mirror::UnearnedMirror;
 
 fn gap(package_name: &str, stem: &str) -> MissingTestGap {
     MissingTestGap {

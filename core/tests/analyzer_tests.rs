@@ -5,7 +5,7 @@
 use crate::support::in_memory_source_tree::InMemorySourceTree;
 use twin4rust::analyzer::Analyzer;
 use twin4rust::package_context::PackageContext;
-use twin4rust::unearned_mirror::UnearnedMirror;
+use twin4rust::report::unearned_mirror::UnearnedMirror;
 use twin4rust::workspace::source_path::SourcePath;
 
 fn package_context(root: &str, name: &str) -> PackageContext {

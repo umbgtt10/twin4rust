@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use twin4rust::analysis_report::AnalysisReport;
-use twin4rust::missing_test_gap::MissingTestGap;
 use twin4rust::package_context::PackageContext;
-use twin4rust::unearned_mirror::UnearnedMirror;
+use twin4rust::report::analysis_report::AnalysisReport;
+use twin4rust::report::missing_test_gap::MissingTestGap;
+use twin4rust::report::unearned_mirror::UnearnedMirror;
 use twin4rust::workspace::source_path::SourcePath;
 
 #[test]

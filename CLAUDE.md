@@ -49,7 +49,7 @@ stages, where a `cargo update` would move more than the upgrade being checked.
 
 Stage 2 is `cargo xtask stage2` -- a real crate under `xtask/`, gated like any
 other code, rather than a script. Its gates come from serge4rust, the house's
-gate library, taken from crates.io as `serge4rust = "0.3.3"`: each is a `Gate`
+gate library, taken from crates.io as `serge4rust = "0.3.6"`: each is a `Gate`
 implementation constructed against a `CommandRunner` trait, so the argument
 lists and the failure messages are covered by serge4rust's own integration
 tests, and the stage, the runner, the failures, crap4rust's report and the
@@ -57,7 +57,7 @@ commit scoring come with them. `xtask` keeps `main.rs`, which builds the stages
 from this repository's own constants, and the one gate no other repository
 runs, the self-analysis, on the same traits with its own tests. A gate that
 needs a change is changed in serge4rust and released, never patched in place
-here. It runs eight gates, in this order:
+here. It runs eleven gates, in this order:
 
 | gate | asks |
 |---|---|
@@ -66,6 +66,7 @@ here. It runs eight gates, in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
 | `cargo twin4rust` | does every source file have a mirrored test file |
@@ -101,6 +102,21 @@ only to switch on a feature, used only by generated code -- goes in
 `[package.metadata.cargo-shear] ignored`, and the gate refuses an entry without
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
+
+mudball4rust runs **right behind cargo-shear**, for stern4rust's reason: its
+corrections are files moved between folders and dependencies dropped, and
+cargo-shear's drop dependencies it reads. It reads every member, `xtask` too,
+and holds each import between a crate's files, and each dependency between the
+workspace's crates -- dev-dependencies included -- to one DAG that follows the
+folder tree: a subfolder never imports its parent folder's own files, and no
+folder's entries depend on each other in a loop. It ranks each crate and the
+workspace by NCCD, each file counted as its functions, and fails on an offence
+or a figure beyond `mudball4rust-baseline.json`. The workspace reached zero
+offences when the gate arrived (2026-12-25): the `ReportRenderer` port in
+`core/src/traits/` named `AnalysisReport` in `core/src/` itself, and the report
+moved into `core/src/report/` with the two records it holds. The baseline holds
+no offence, only the figures. Re-record it only to record figures lower, with
+the owner's permission: `cargo mudball4rust --write-baseline`.
 
 `dry4rust` runs **fourth** for the same reason stern4rust runs early: removing
 a duplicate moves code between files, which changes what the three behind it
@@ -164,6 +180,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-iceberg4rust`
@@ -245,9 +262,10 @@ cargo-mutants to `core/src`, each mutant tested by core's tests only.
 
 Whatever technology core needs is a port: a trait in `core/src/traits/`
 (`WorkspaceReader`, `SourceTree`, `ReportRenderer`), `Sync` so a `Runner`
-holding it stays `Send`; the data it speaks in `core/src/workspace/` or beside
-its user; an in-memory fake for core's tests in `core/tests/support/`; and the
-real adapter in `cli/src/system/`, composed in `cli`'s `EntryPoint` -- but for
+holding it stays `Send`; the data it speaks in `core/src/workspace/` or, for
+`ReportRenderer`, `core/src/report/`; an in-memory fake for core's tests in
+`core/tests/support/`; and the real adapter in `cli/src/system/`, composed in
+`cli`'s `EntryPoint` -- but for
 `ReportRenderer`, whose `TextReportRenderer` is pure string building and core's
 own. Paths in
 core are `SourcePath`s, text whose only separator is `/`; `cli`'s `PortablePath`
