@@ -5,8 +5,8 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::missing_test_gap::MissingTestGap;
-use crate::unearned_mirror::UnearnedMirror;
+use crate::report::missing_test_gap::MissingTestGap;
+use crate::report::unearned_mirror::UnearnedMirror;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AnalysisReport {

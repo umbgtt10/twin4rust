@@ -4,16 +4,16 @@
 
 use alloc::vec::Vec;
 
-use crate::analysis_report::AnalysisReport;
 use crate::definition_analyzer::DefinitionAnalyzer;
 use crate::manifest_resolver::ManifestResolver;
 use crate::mirror_expectation::MirrorExpectation;
-use crate::missing_test_gap::MissingTestGap;
 use crate::package_context::PackageContext;
+use crate::report::analysis_report::AnalysisReport;
+use crate::report::missing_test_gap::MissingTestGap;
+use crate::report::unearned_mirror::UnearnedMirror;
 use crate::run_failure::RunFailure;
 use crate::test_file_resolver::TestFileResolver;
 use crate::traits::source_tree::SourceTree;
-use crate::unearned_mirror::UnearnedMirror;
 use crate::workspace::source_path::SourcePath;
 
 pub struct Analyzer<'a> {

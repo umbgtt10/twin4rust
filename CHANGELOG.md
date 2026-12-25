@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+Breaking for a dependent of `twin4rust-core`: three of its public modules move
+into a `report` module of their own.
+
+### Changed
+- `AnalysisReport` and the two records it holds sit in `report/`, beside each
+  other, so the `ReportRenderer` port in `traits/` names a sibling folder's
+  type rather than one in its parent folder, which cargo-mudball4rust refuses.
+  The paths a dependent imports change, and nothing else does:
+  - `twin4rust::analysis_report` -> `twin4rust::report::analysis_report`
+  - `twin4rust::missing_test_gap` -> `twin4rust::report::missing_test_gap`
+  - `twin4rust::unearned_mirror` -> `twin4rust::report::unearned_mirror`
+
 ### Removed
 - `just sync` and `cargo xtask sync`: stage 1 no longer starts with
   `cargo update`. `just ripe` plans each compatible move and the round applies

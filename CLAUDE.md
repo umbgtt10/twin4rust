@@ -245,9 +245,10 @@ cargo-mutants to `core/src`, each mutant tested by core's tests only.
 
 Whatever technology core needs is a port: a trait in `core/src/traits/`
 (`WorkspaceReader`, `SourceTree`, `ReportRenderer`), `Sync` so a `Runner`
-holding it stays `Send`; the data it speaks in `core/src/workspace/` or beside
-its user; an in-memory fake for core's tests in `core/tests/support/`; and the
-real adapter in `cli/src/system/`, composed in `cli`'s `EntryPoint` -- but for
+holding it stays `Send`; the data it speaks in `core/src/workspace/` or, for
+`ReportRenderer`, `core/src/report/`; an in-memory fake for core's tests in
+`core/tests/support/`; and the real adapter in `cli/src/system/`, composed in
+`cli`'s `EntryPoint` -- but for
 `ReportRenderer`, whose `TextReportRenderer` is pure string building and core's
 own. Paths in
 core are `SourcePath`s, text whose only separator is `/`; `cli`'s `PortablePath`

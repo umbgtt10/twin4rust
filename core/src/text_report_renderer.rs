@@ -6,10 +6,10 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::fmt::Write;
 
-use crate::analysis_report::AnalysisReport;
-use crate::missing_test_gap::MissingTestGap;
+use crate::report::analysis_report::AnalysisReport;
+use crate::report::missing_test_gap::MissingTestGap;
+use crate::report::unearned_mirror::UnearnedMirror;
 use crate::traits::report_renderer::ReportRenderer;
-use crate::unearned_mirror::UnearnedMirror;
 
 // The report for a reader: every gap, then every unearned mirror, in a stable
 // order, then a summary line.
