@@ -1,0 +1,22 @@
+{
+  "figures": [
+    {
+      "nccd": 4.676006085937613,
+      "scope": "twin4rust-core"
+    },
+    {
+      "nccd": 2.031478669544055,
+      "scope": "cargo-twin4rust"
+    },
+    {
+      "nccd": 1.8,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 19.461044852321002,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

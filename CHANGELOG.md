@@ -17,6 +17,11 @@ into a `report` module of their own.
   - `twin4rust::analysis_report` -> `twin4rust::report::analysis_report`
   - `twin4rust::missing_test_gap` -> `twin4rust::report::missing_test_gap`
   - `twin4rust::unearned_mirror` -> `twin4rust::report::unearned_mirror`
+- Stage 2 runs cargo-mudball4rust right behind cargo-shear, on serge4rust 0.3.6:
+  every import between a crate's files, and every dependency between the
+  workspace's crates, follows the folder tree as one DAG, and no crate's figure
+  rises above `mudball4rust-baseline.json`, which holds no offence. CI installs
+  the tool.
 
 ### Removed
 - `just sync` and `cargo xtask sync`: stage 1 no longer starts with
