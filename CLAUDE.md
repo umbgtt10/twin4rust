@@ -49,7 +49,7 @@ stages, where a `cargo update` would move more than the upgrade being checked.
 
 Stage 2 is `cargo xtask stage2` -- a real crate under `xtask/`, gated like any
 other code, rather than a script. Its gates come from serge4rust, the house's
-gate library, taken from crates.io as `serge4rust = "0.3.6"`: each is a `Gate`
+gate library, taken from crates.io as `serge4rust = "0.3.7"`: each is a `Gate`
 implementation constructed against a `CommandRunner` trait, so the argument
 lists and the failure messages are covered by serge4rust's own integration
 tests, and the stage, the runner, the failures, crap4rust's report and the
@@ -57,7 +57,7 @@ commit scoring come with them. `xtask` keeps `main.rs`, which builds the stages
 from this repository's own constants, and the one gate no other repository
 runs, the self-analysis, on the same traits with its own tests. A gate that
 needs a change is changed in serge4rust and released, never patched in place
-here. It runs eleven gates, in this order:
+here. It runs twelve gates, in this order:
 
 | gate | asks |
 |---|---|
@@ -66,6 +66,7 @@ here. It runs eleven gates, in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo octopus4rust` | does any struct write two of its collaborators on one path in too many methods, or tangle them more than recorded |
 | `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -103,7 +104,16 @@ only to switch on a feature, used only by generated code -- goes in
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
 
-mudball4rust runs **right behind cargo-shear**, for stern4rust's reason: its
+octopus4rust runs **right behind cargo-shear**, before mudball4rust, for
+stern4rust's reason: its corrections move methods off a struct and create files,
+which the folder rule then measures. It reads every member, `xtask` too, and
+refuses a struct holding injected collaborators whose methods write two of them
+on one path in as many methods as the crossings threshold, or whose knot
+reaches its threshold, or whose figures rise above `octopus4rust-baseline.json`.
+No struct reached a threshold when the gate arrived (2026-12-25), so there is
+no baseline file.
+
+mudball4rust runs **after cargo-shear and octopus4rust**, for stern4rust's reason: its
 corrections are files moved between folders and dependencies dropped, and
 cargo-shear's drop dependencies it reads. It reads every member, `xtask` too,
 and holds each import between a crate's files, and each dependency between the
@@ -180,6 +190,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-octopus4rust`
 `cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
